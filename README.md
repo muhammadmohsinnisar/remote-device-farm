@@ -51,7 +51,32 @@ A complete **web-based Android device farm** with network access, modern UI, and
 
 ## 🚀 Quick Start
 
-### 1. Install Dependencies
+### Method 1: Automated Installation (Recommended)
+```bash
+# One-line installer - downloads, installs, and configures everything
+curl -fsSL https://raw.githubusercontent.com/muhammadmohsinnisar/remote-device-farm/main/install.sh | bash
+```
+
+### Method 2: Manual Installation
+```bash
+# Clone repository
+git clone https://github.com/muhammadmohsinnisar/remote-device-farm.git
+cd remote-device-farm
+
+# Install dependencies
+npm run install-all
+```
+
+### Method 3: Download Release Package
+1. Visit [Releases](https://github.com/muhammadmohsinnisar/remote-device-farm/releases)
+2. Download the latest `remote-device-farm-v*.zip`
+3. Extract and run `npm run install-all`
+
+---
+
+## 🏃 Starting the Application
+
+### 1. Install Dependencies (if not using automated installer)
 ```bash
 npm run install-all
 ```
