@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { Server, Activity, HardDrive, Cpu, Wifi } from 'lucide-react';
+import apiConfig from '../config/api';
 
 const SystemInfo = () => {
   const [systemInfo, setSystemInfo] = useState(null);
@@ -14,7 +15,8 @@ const SystemInfo = () => {
 
   const fetchSystemInfo = async () => {
     try {
-      const response = await axios.get('/api/system/info');
+      const apiUrl = await apiConfig.getApiUrl('api/system/info');
+      const response = await axios.get(apiUrl);
       if (response.data.success) {
         setSystemInfo(response.data.info);
       }

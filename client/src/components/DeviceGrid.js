@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import axios from 'axios';
-import { Smartphone, Battery, Wifi, Play, Settings } from 'lucide-react';
+import { Smartphone, Battery, Wifi, Play } from 'lucide-react';
+import apiConfig from '../config/api';
 
 const DeviceGrid = () => {
   const [devices, setDevices] = useState([]);
@@ -16,7 +17,8 @@ const DeviceGrid = () => {
 
   const fetchDevices = async () => {
     try {
-      const response = await axios.get('/api/devices');
+      const apiUrl = await apiConfig.getApiUrl('api/devices');
+      const response = await axios.get(apiUrl);
       if (response.data.success) {
         setDevices(response.data.devices);
         setError(null);
@@ -31,7 +33,8 @@ const DeviceGrid = () => {
 
   const enableNetworkAdb = async (deviceId) => {
     try {
-      const response = await axios.post(`/api/devices/${deviceId}/enable-network`);
+      const apiUrl = await apiConfig.getApiUrl(`api/devices/${deviceId}/enable-network`);
+      const response = await axios.post(apiUrl);
       if (response.data.success) {
         // Create a modern notification instead of alert
         showNotification('success', 'Network ADB enabled! You can now connect remotely.');

@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
+import apiConfig from '../config/api';
 import { 
   Filter, 
   Search, 
@@ -145,7 +146,8 @@ const LogViewer = ({ deviceId, socket, isStreaming, onToggleStreaming }) => {
 
   const clearLogs = async () => {
     try {
-      const response = await fetch(`/api/devices/${encodeURIComponent(deviceId)}/logs/clear`, {
+      const apiUrl = await apiConfig.getApiUrl(`api/devices/${encodeURIComponent(deviceId)}/logs/clear`);
+      const response = await fetch(apiUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ buffer: filters.buffer })

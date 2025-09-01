@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import axios from 'axios';
 import io from 'socket.io-client';
+import apiConfig from '../config/api';
 import { 
   ArrowLeft, 
   Camera, 
@@ -45,12 +46,27 @@ const DeviceController = () => {
     fetchDeviceInfo(decodedDeviceId);
     fetchApps(decodedDeviceId);
     
-    // Setup WebSocket connection
-    socketRef.current = io();
+    // Setup WebSocket connection with dynamic backend URL
+    const initializeWebSocket = async () => {
+      try {
+        const backendUrl = await apiConfig.getWebSocketUrl();
+        socketRef.current = io(backendUrl);
+      } catch (error) {
+        console.error('Failed to initialize WebSocket:', error);
+        // Fallback to direct connection
+        socketRef.current = io();
+      }
+      
+      // Setup event listeners after WebSocket is initialized
+      setupWebSocketListeners();
+    };
     
-    // Log handling is now managed by LogViewer component
+    const setupWebSocketListeners = () => {
+      if (!socketRef.current) return;
+      
+      // Log handling is now managed by LogViewer component
 
-    socketRef.current.on('screen-share-started', (data) => {
+      socketRef.current.on('screen-share-started', (data) => {
       setIsStreaming(true);
       setMessage({ type: 'success', text: data.message || 'Screen sharing started' });
     });
@@ -90,7 +106,11 @@ const DeviceController = () => {
       }
     };
     
-    socketRef.current.on('screen-frame', handleScreenFrame);
+      socketRef.current.on('screen-frame', handleScreenFrame);
+    };
+    
+    // Initialize WebSocket connection
+    initializeWebSocket();
 
     return () => {
       if (socketRef.current) {
@@ -112,7 +132,8 @@ const DeviceController = () => {
 
   const fetchDeviceInfo = async (decodedDeviceId) => {
     try {
-      const response = await axios.get(`/api/devices/${encodeURIComponent(decodedDeviceId)}`);
+      const apiUrl = await apiConfig.getApiUrl(`api/devices/${encodeURIComponent(decodedDeviceId)}`);
+      const response = await axios.get(apiUrl);
       if (response.data.success) {
         setDevice(response.data.device);
       }
@@ -125,7 +146,8 @@ const DeviceController = () => {
 
   const fetchApps = async (decodedDeviceId) => {
     try {
-      const response = await axios.get(`/api/devices/${encodeURIComponent(decodedDeviceId)}/apps`);
+      const apiUrl = await apiConfig.getApiUrl(`api/devices/${encodeURIComponent(decodedDeviceId)}/apps`);
+      const response = await axios.get(apiUrl);
       if (response.data.success) {
         setApps(response.data.apps);
       }
@@ -170,8 +192,9 @@ const DeviceController = () => {
   const takeScreenshot = async () => {
     try {
       // Take screenshot and download it directly to browser
+      const apiUrl = await apiConfig.getApiUrl(`api/devices/${encodeURIComponent(deviceId)}/screenshot`);
       const response = await axios.post(
-        `/api/devices/${encodeURIComponent(deviceId)}/screenshot`,
+        apiUrl,
         { download: true },
         { 
           responseType: 'blob',
@@ -206,7 +229,8 @@ const DeviceController = () => {
   const viewScreenshot = async () => {
     try {
       // Get screenshot as base64 data for viewing
-      const response = await axios.get(`/api/devices/${encodeURIComponent(deviceId)}/screenshot/data`);
+      const apiUrl = await apiConfig.getApiUrl(`api/devices/${encodeURIComponent(deviceId)}/screenshot/data`);
+      const response = await axios.get(apiUrl);
       
       if (response.data.success) {
         // Open screenshot in new tab
@@ -242,8 +266,9 @@ const DeviceController = () => {
     formData.append('apk', apkFile);
 
     try {
+      const apiUrl = await apiConfig.getApiUrl(`api/devices/${encodeURIComponent(deviceId)}/install`);
       const response = await axios.post(
-        `/api/devices/${encodeURIComponent(deviceId)}/install`,
+        apiUrl,
         formData,
         { headers: { 'Content-Type': 'multipart/form-data' } }
       );
@@ -266,7 +291,8 @@ const DeviceController = () => {
     if (!selectedApp) return;
 
     try {
-      const response = await axios.post(`/api/devices/${encodeURIComponent(deviceId)}/apps/${selectedApp}/launch`);
+      const apiUrl = await apiConfig.getApiUrl(`api/devices/${encodeURIComponent(deviceId)}/apps/${selectedApp}/launch`);
+      const response = await axios.post(apiUrl);
       if (response.data.success) {
         setMessage({ type: 'success', text: 'App launched successfully' });
       } else {
@@ -279,7 +305,8 @@ const DeviceController = () => {
 
   const handleDeviceInput = async (type, x, y, text = null) => {
     try {
-      const response = await axios.post(`/api/devices/${encodeURIComponent(deviceId)}/input`, {
+      const apiUrl = await apiConfig.getApiUrl(`api/devices/${encodeURIComponent(deviceId)}/input`);
+      const response = await axios.post(apiUrl, {
         type,
         x: Math.round(x),
         y: Math.round(y),

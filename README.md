@@ -49,6 +49,82 @@ A complete **web-based Android device farm** with network access, modern UI, and
 3. Connect device via USB
 4. Accept USB debugging authorization prompt
 
+## 🌐 Network Configuration & VPN Support
+
+### 🎯 IP Override Feature
+
+Perfect for **VPN scenarios** and **custom network configurations**! You can now specify exactly which IP address the server should use.
+
+#### 📋 Available Commands
+
+```bash
+# Standard usage - auto-detect IP
+npm run dev
+
+# Specify custom IP address (perfect for VPNs!)
+npm run dev -- --ip 10.8.0.1
+
+# Use specific WiFi interface
+npm run dev -- --ip 192.168.2.114
+
+# List all available network interfaces
+npm run dev -- --list-interfaces
+
+# Get help with IP override options
+npm run dev -- --help
+```
+
+#### 🌍 Network Interface Examples
+
+After running `npm run dev -- --list-interfaces`, you'll see:
+
+```
+🌐 Available Network Interfaces:
+
+⭐ en0: 192.168.2.114 (external)     # Main WiFi - use for local network
+   utun0: 10.8.0.1 (external)       # VPN tunnel - use for VPN access
+   utun1: 10.9.0.1 (external)       # Another VPN tunnel
+   lo0: 127.0.0.1 (loopback)        # Localhost - for development only
+```
+
+#### 🔧 VPN Usage Scenarios
+
+1. **Connected to VPN** - Use VPN IP for remote access:
+   ```bash
+   npm run dev -- --ip 10.8.0.1
+   ```
+
+2. **Multiple VPN connections** - Choose specific tunnel:
+   ```bash
+   npm run dev -- --ip 10.9.0.1
+   ```
+
+3. **Specific WiFi interface** - Force specific network:
+   ```bash
+   npm run dev -- --ip 192.168.1.100
+   ```
+
+4. **Development mode** - Auto-detect (default):
+   ```bash
+   npm run dev
+   ```
+
+#### ⚡ How It Works
+
+- **Dynamic Detection**: Server automatically detects and validates IP
+- **Client Sync**: Frontend automatically connects to the specified IP
+- **Fallback Support**: Falls back to auto-detection if IP is invalid
+- **Real-time Config**: No need to restart - IP is configured at startup
+
+#### 🛡️ IP Validation
+
+The system validates IP addresses and provides helpful error messages:
+
+```bash
+❌ Invalid IP address provided: 999.999.999.999
+✅ Using override IP: 10.8.0.1
+```
+
 ## 🚀 Quick Start
 
 ### Method 1: Automated Installation (Recommended)

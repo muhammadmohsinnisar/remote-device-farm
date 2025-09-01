@@ -91,6 +91,30 @@ router.post('/devices/connect', async (req, res) => {
   }
 });
 
+// Client configuration endpoint
+router.get('/config', (req, res) => {
+  try {
+    const serverIP = req.app.locals.serverIP || 'localhost';
+    const port = process.env.PORT || 3001;
+    
+    res.json({
+      success: true,
+      config: {
+        backendUrl: `http://${serverIP}:${port}`,
+        serverIP: serverIP,
+        port: port,
+        timestamp: Date.now()
+      }
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: 'Failed to get server configuration',
+      error: error.message
+    });
+  }
+});
+
 // APK management routes
 router.post('/devices/:deviceId/install', upload.single('apk'), async (req, res) => {
   try {

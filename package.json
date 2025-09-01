@@ -11,7 +11,9 @@
     "start": "node server/index.js",
     "install-all": "npm install && cd client && npm install",
     "setup": "npm run install-all && npm run build",
-    "quick-start": "echo '🚀 Starting Remote Device Farm...' && npm run install-all && npm run dev"
+    "quick-start": "echo '🚀 Starting Remote Device Farm...' && npm run install-all && npm run dev",
+    "help": "node server/index.js --help",
+    "list-interfaces": "node server/index.js --list-interfaces"
   },
   "dependencies": {
     "express": "^4.18.2",
