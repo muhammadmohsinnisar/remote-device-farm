@@ -112,5 +112,8 @@ uploads/*
 *.jpeg
 *.gif
 
+# NPM configuration (contains tokens)
+.npmrc
+
 # Project specific
 PROJECT_DOCUMENTATION.md
