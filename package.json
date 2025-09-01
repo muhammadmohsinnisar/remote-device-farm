@@ -1,7 +1,7 @@
 {
-  "name": "remote-device-farm",
+  "name": "@muhammadmohsinnisar/remote-device-farm",
   "version": "1.0.0",
-  "description": "Remote Android Device Farm with ADB Bridge and scrcpy",
+  "description": "A comprehensive web-based Android device farm with network access and modern UI for remote device management and testing",
   "main": "server/index.js",
   "scripts": {
     "dev": "concurrently \"npm run server\" \"npm run client\"",
@@ -31,8 +31,24 @@
     "device-farm",
     "adb",
     "scrcpy",
-    "remote-control"
+    "remote-control",
+    "screen-sharing",
+    "web-based",
+    "device-management",
+    "testing"
   ],
-  "author": "Remote Device Farm Team",
+  "author": {
+    "name": "Mohsin Nisar",
+    "email": "mohsinnisarbutt60@gmail.com",
+    "url": "https://github.com/muhammadmohsinnisar"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/muhammadmohsinnisar/remote-device-farm.git"
+  },
+  "homepage": "https://github.com/muhammadmohsinnisar/remote-device-farm#readme",
+  "bugs": {
+    "url": "https://github.com/muhammadmohsinnisar/remote-device-farm/issues"
+  },
   "license": "MIT"
 }
